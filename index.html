@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CyberAscend — Eleve suas habilidades em cibersegurança</title>
-<meta name="description" content="CyberAscend — plataforma gamificada de estudo de cibersegurança (estilo Duolingo/TryHackMe): trilhas, laboratórios SOC investigativos, simulados CompTIA Security+, XP e ranks. HTML/CSS/JS puro.">
+<meta name="description" content="CyberAscend — plataforma gamificada de estudo de cibersegurança (estilo Duolingo/TryHackMe): trilhas, biblioteca teórica, laboratórios SOC, simulados CompTIA Security+, XP e ranks. HTML/CSS/JS puro.">
 <meta name="author" content="CyberAscend">
 <meta name="theme-color" content="#070A12">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CyberAscend — Eleve suas habilidades em cibersegurança">
-<meta property="og:description" content="Plataforma gamificada de estudo de cibersegurança: laboratórios SOC investigativos, trilhas, simulados CompTIA Security+, XP e ranks. Feito em HTML/CSS/JS puro.">
+<meta property="og:description" content="Plataforma gamificada de estudo de cibersegurança: biblioteca teórica, laboratórios SOC, trilhas, simulados CompTIA Security+, XP e ranks. Feito em HTML/CSS/JS puro.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CyberAscend">
@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 29,9 29,23 16,30 3,23 3,9' fill='%23070A12' stroke='%2322D3EE' stroke-width='2'/><polygon points='16,6 25,11 25,21 16,26 7,21 7,11' fill='none' stroke='%23A855F7' stroke-width='1.2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070A12;
@@ -30,6 +30,7 @@
   --text:#E6ECFB;
   --text-dim:#8C9AC0;
   --text-faint:#5A678C;
+  --text-read:#C6D0EA;
   --cyan:#22D3EE;
   --blue:#3B82F6;
   --purple:#A855F7;
@@ -39,8 +40,8 @@
   --glow-cyan:0 0 24px rgba(34,211,238,.35);
   --glow-purple:0 0 24px rgba(168,85,247,.35);
   --glow-green:0 0 24px rgba(52,211,153,.35);
-  --font-display:'Orbitron','Space Grotesk',system-ui,sans-serif;
-  --font-body:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --font-display:'Orbitron','Inter',system-ui,sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Menlo,monospace;
   --r:16px;
 }
@@ -506,6 +507,67 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media(max-width:880px){
   .lab-ans input,.term-in-row input,.login-card input,#loginName{font-size:16px}
 }
+/* ===== BIBLIOTECA / TEORIA ===== */
+.lib-search{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-bottom:12px}
+.lib-search input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--text);font-size:14px;font-family:inherit}
+.lib-count{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);flex:none}
+.lib-card{padding:18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.lib-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none;border:1px solid var(--stroke)}
+.lib-title{font-family:var(--font-display);font-weight:700;font-size:16px}
+.lib-read{font-family:var(--font-mono);font-size:10px;color:var(--green)}
+.lib-intro{color:var(--text-dim);font-size:13px;margin:6px 0 10px;line-height:1.5}
+.lib-meta{font-family:var(--font-mono);font-size:11px;color:var(--text-faint)}
+.article{max-width:800px;margin:0 auto}
+.art-hero{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.article-lead{font-size:15px;color:var(--text-dim);line-height:1.65;margin-top:6px}
+.art-sec{margin-bottom:24px}
+.art-sec h3{font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:10px;position:relative;padding-left:14px}
+.art-sec h3::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:linear-gradient(var(--cyan),var(--purple))}
+.art-sec p{color:var(--text-dim);font-size:14.5px;line-height:1.75;margin:0 0 10px}
+.art-sec p strong{color:var(--text);font-weight:600}
+.art-sec p em{color:var(--text-dim);font-style:italic}
+.art-list{color:var(--text-dim);font-size:14.5px;line-height:1.7;margin:0 0 10px;padding-left:22px}
+.art-list li{margin:5px 0}
+.art-box{border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);padding:12px 16px;border-radius:0 10px 10px 0;color:var(--text-dim);font-size:13.8px;line-height:1.6;margin:14px 0}
+.art-box strong{color:var(--cyan)}
+.art-code{font-family:var(--font-mono);font-size:12.5px;background:#05070d;border:1px solid var(--stroke);border-radius:10px;padding:12px 14px;color:#cdd6ee;white-space:pre-wrap;margin:12px 0}
+.art-table-wrap{overflow-x:auto;margin:14px 0}
+.art-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:340px}
+.art-table th,.art-table td{border:1px solid var(--stroke);padding:9px 12px;text-align:left;color:var(--text-dim);vertical-align:top}
+.art-table th{background:rgba(120,160,255,.06);color:var(--text);font-family:var(--font-mono);font-size:12px}
+.art-block{margin-top:22px;padding:16px 18px;border:1px solid var(--stroke);border-radius:14px;background:var(--surface)}
+.art-block-h{font-family:var(--font-display);font-weight:700;font-size:15px;margin-bottom:10px}
+.gloss{font-size:13.8px;color:var(--text-dim);padding:7px 0;line-height:1.55}
+.gloss+.gloss{border-top:1px solid var(--stroke)}
+.gloss b{color:var(--text)}
+.keypoints{background:linear-gradient(135deg,rgba(34,211,238,.05),rgba(168,85,247,.05)),var(--surface)}
+.keypoints ul{margin:0;padding-left:20px;color:var(--text-dim);font-size:14px;line-height:1.7}
+.keypoints li{margin:6px 0}
+.art-related{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:600px){.lib-card{padding:16px}.art-hero h2{font-size:20px}.art-sec h3{font-size:16.5px}}
+/* ===== TIPOGRAFIA v3 — legibilidade (Inter) ===== */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* leitura editorial na Biblioteca */
+.article{max-width:740px}
+.article-lead{font-size:16px;line-height:1.72;color:var(--text-read)}
+.art-sec{margin-bottom:28px}
+.art-sec h3{font-family:var(--font-body);font-weight:700;letter-spacing:-.01em;color:var(--text);font-size:19px;line-height:1.3;padding-left:14px}
+.art-sec p{font-family:var(--font-body);font-size:15.5px;line-height:1.8;color:var(--text-read);margin:0 0 12px}
+.art-sec p strong{color:#EAF0FF;font-weight:600}
+.art-list{font-size:15.5px;line-height:1.75;color:var(--text-read)}
+.art-list li{margin:6px 0}
+.art-box{font-size:14.8px;line-height:1.7;color:var(--text-read)}
+.art-table{font-size:14px}
+.art-table td{color:var(--text-read)}
+.art-table th{font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:0}
+.art-block-h{font-family:var(--font-body);font-weight:700;font-size:16px}
+.gloss{font-size:14.5px;line-height:1.6;color:var(--text-read)}
+.gloss b{color:#EAF0FF}
+.keypoints ul{font-size:15px;line-height:1.8;color:var(--text-read)}
+.keypoints li{margin:7px 0}
+.lib-intro{color:var(--text-read);font-size:13.5px;line-height:1.55}
+/* corpo geral um pouco mais respirado */
+.opt span:last-child,.q-text,.qtext,.soc-detail,.lab-q span,.briefing,p{letter-spacing:.002em}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1836,6 +1898,8 @@ const ACHS = [
   {id:"soc_sharp",   icon:"🎯", t:"Olho Clínico", d:"Acertou 90% ou mais num plantão SOC.", xp:500, chk:s=>(s.socBest||0)>=90},
   {id:"first_lab",   icon:"🧪", t:"Primeiro Caso", d:"Concluiu um laboratório investigativo do SOC.", xp:400, chk:s=>s.labsDone&&s.labsDone.size>=1},
   {id:"lab_master",  icon:"🔬", t:"Investigador Sênior", d:"Concluiu todos os laboratórios investigativos do SOC.", xp:800, chk:s=>s.labsDone&&s.labsDone.size>=LABS.length},
+  {id:"first_read",  icon:"📖", t:"Estudante", d:"Leu um capítulo da Biblioteca de Conhecimento.", xp:200, chk:s=>s.read&&s.read.size>=1},
+  {id:"erudito",     icon:"🎓", t:"Erudito", d:"Leu todos os capítulos da Biblioteca de Conhecimento.", xp:800, chk:s=>s.read&&s.read.size>=LIBRARY.length},
   {id:"net_master",  icon:"🌐", t:"Mestre de Redes", d:"Concluiu a trilha de Redes.", xp:400, chk:s=>LESSONS.net.every(l=>s.completed.has(l.id))},
   {id:"soc_analyst", icon:"📡", t:"Analista de SOC", d:"Concluiu a trilha de SOC.", xp:400, chk:s=>LESSONS.soc.every(l=>s.completed.has(l.id))},
   {id:"linux_master", icon:"🐧", t:"Mestre do Linux", d:"Concluiu a trilha de Linux.", xp:400, chk:s=>LESSONS.linux.every(l=>s.completed.has(l.id))},
@@ -1868,16 +1932,16 @@ const STATE={
   exams:{},
   ui:{view:"dash"},
   lbFilter:"all",
-  socBest:0, socDone:false, labsDone:new Set()
+  socBest:0, socDone:false, labsDone:new Set(), read:new Set()
 };
 /* Estado de demonstração (acessível via ?demo=1) — não persiste no localStorage */
 let DEMO=false;
 const DEMO_STATE_DATA={
   user:{name:"void_operator", xp:1850, streak:9, longest:21, joined:21, joinDate:null, lastVisit:null, perfectStreak:0, bestPerfectStreak:0, named:true},
   completed:["cia","tvr","tcpip","siem","lx-fs"],
-  achievements:["first_login","first_lesson","streak7","soc_shift","first_lab"],
+  achievements:["first_login","first_lesson","streak7","soc_shift","first_lab","first_read"],
   correct:74, answered:96,
-  socBest:88, socDone:true, labsDone:["lab-bruteforce"]
+  socBest:88, socDone:true, labsDone:["lab-bruteforce"], read:["fundamentos","cripto","redes"]
 };
 function applyDemo(){
   DEMO=true;
@@ -1888,6 +1952,7 @@ function applyDemo(){
   STATE.answered=DEMO_STATE_DATA.answered;
   STATE.socBest=DEMO_STATE_DATA.socBest||0; STATE.socDone=!!DEMO_STATE_DATA.socDone;
   STATE.labsDone=new Set(DEMO_STATE_DATA.labsDone||[]);
+  STATE.read=new Set(DEMO_STATE_DATA.read||[]);
 }
 const MISSIONS=[
   {id:"m1", icon:"📘", t:"Conclua 1 lição hoje", target:1, xp:80, get:()=>STATE.session.lessons},
@@ -1919,7 +1984,8 @@ function saveState(){
       session:STATE.session,
       exams:STATE.exams,
       socBest:STATE.socBest, socDone:STATE.socDone,
-      labsDone:[...STATE.labsDone]
+      labsDone:[...STATE.labsDone],
+      read:[...STATE.read]
     };
     localStorage.setItem(SKEY, JSON.stringify(data));
   }catch(e){ storageOK=false; /* indisponível (ex.: preview) — segue só em memória */ }
@@ -1941,6 +2007,7 @@ function loadState(){
     if(typeof d.socBest==='number') STATE.socBest=d.socBest;
     if(d.socDone) STATE.socDone=true;
     if(Array.isArray(d.labsDone)) STATE.labsDone=new Set(d.labsDone);
+    if(Array.isArray(d.read)) STATE.read=new Set(d.read);
     return true;
   }catch(e){ storageOK=false; return false; }
 }
@@ -2042,6 +2109,7 @@ function checkMissions(){
 const NAV=[
   {id:"dash",   label:"Dashboard",   icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>'},
   {id:"learn",  label:"Trilhas",     icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'},
+  {id:"library",label:"Teoria",      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M18 3v18"/><path d="M8 7h6M8 11h6"/></svg>'},
   {id:"certs",  label:"Certificações",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>'},
   {id:"socsim", label:"Simulador SOC",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>'},
   {id:"ranks",  label:"Ranks",       icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .5-4.5 4 1.5 6L12 15.5 6 18.5 7.5 12.5 3 8.5 9 8z"/></svg>'},
@@ -2089,7 +2157,7 @@ function animateNums(scope){
 }
 function renderView(){
   const v=$('#view');
-  const map={dash:viewDash,learn:viewLearn,certs:viewCerts,ranks:viewRanks,achs:viewAchs,lead:viewLead,profile:viewProfile,lesson:viewLesson,exam:viewExam,examResult:viewExamResult,socsim:viewSocHub,lab:viewLab,triage:viewTriage,triageResult:viewTriageResult};
+  const map={dash:viewDash,learn:viewLearn,certs:viewCerts,ranks:viewRanks,achs:viewAchs,lead:viewLead,profile:viewProfile,lesson:viewLesson,exam:viewExam,examResult:viewExamResult,socsim:viewSocHub,lab:viewLab,triage:viewTriage,triageResult:viewTriageResult,library:viewLibrary,article:viewArticle};
   (map[STATE.ui.view]||viewDash)(v);
   v.style.opacity=1;
   const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3146,6 +3214,508 @@ function viewSocHub(v){
   $('#triStart').onclick=startTriage;
 }
 
+
+/* ============================================================
+   BIBLIOTECA DE CONHECIMENTO — teoria aprofundada (Parte 1)
+   ============================================================ */
+const LIBRARY=[
+  {
+    id:"fundamentos", title:"Fundamentos da Segurança", icon:"🛡️", color:"var(--cyan)",
+    intro:"A base de tudo: o que protegemos, contra o quê e com quais mecanismos.",
+    sections:[
+      {h:"A Tríade CIA", body:[
+        "A segurança da informação se apoia em três pilares, a <strong>Tríade CIA</strong>: <strong>Confidencialidade</strong> (só quem tem autorização acessa a informação), <strong>Integridade</strong> (a informação não é alterada de forma indevida ou indetectável) e <strong>Disponibilidade</strong> (a informação e os sistemas estão acessíveis quando necessários).",
+        "Cada controle serve a um ou mais pilares: criptografar um disco protege a confidencialidade; um hash que detecta adulteração protege a integridade; backup e redundância protegem a disponibilidade.",
+        "Somam-se a eles o <strong>não-repúdio</strong> (impedir que alguém negue uma ação que praticou, via assinatura digital e logs) e a <strong>autenticidade</strong> (garantir a origem)."],
+        box:"Pense na Tríade como três perguntas: o dado está protegido contra quem não devia ver (C), contra alteração indevida (I) e disponível quando preciso (A)?"},
+      {h:"Ameaça, Vulnerabilidade e Risco", body:[
+        "Uma <strong>ameaça</strong> é algo que pode causar dano (um atacante, um malware, um desastre). Uma <strong>vulnerabilidade</strong> é uma fraqueza explorável (sistema sem patch, senha fraca). O <strong>risco</strong> é a probabilidade de uma ameaça explorar uma vulnerabilidade — e o impacto disso.",
+        "De forma simplificada: <strong>Risco ≈ Ameaça × Vulnerabilidade × Impacto</strong>. Sem vulnerabilidade, a ameaça não se concretiza; sem ameaça, a vulnerabilidade fica latente.",
+        "A <strong>superfície de ataque</strong> é o conjunto de pontos por onde um sistema pode ser atacado. Reduzi-la (desativar serviços, fechar portas, remover software) reduz o risco diretamente."]},
+      {h:"Controles de Segurança", body:[
+        "Controles são as medidas que reduzem risco. Por <strong>natureza</strong>, são <strong>técnicos</strong> (firewall, criptografia), <strong>administrativos</strong> (políticas, treinamento) ou <strong>físicos</strong> (cadeados, catracas, CFTV).",
+        "Por <strong>função</strong>, são <strong>preventivos</strong> (impedem — firewall), <strong>detectivos</strong> (identificam — IDS, CFTV), <strong>corretivos</strong> (restauram — backup), <strong>dissuasivos</strong> (desencorajam — aviso, câmera visível) e <strong>compensatórios</strong> (alternativa quando o ideal não é viável)."],
+        box:"Uma câmera visível é, ao mesmo tempo, dissuasiva (desencoraja) e detectiva (registra). Um mesmo controle pode ter mais de uma função."},
+      {h:"AAA: Autenticação, Autorização e Contabilização", body:[
+        "O modelo <strong>AAA</strong> estrutura o acesso: <strong>Autenticação</strong> comprova quem você é (senha, token, biometria); <strong>Autorização</strong> define o que você pode fazer (permissões); <strong>Contabilização (Accounting)</strong> registra o que você fez (trilhas de auditoria).",
+        "Protocolos como <strong>RADIUS</strong> e <strong>TACACS+</strong> centralizam o AAA — úteis para autenticar usuários em equipamentos de rede com registro de cada comando executado."]},
+      {h:"Defesa em Profundidade e Zero Trust", body:[
+        "<strong>Defesa em profundidade</strong> é empilhar várias camadas de controle, de modo que a falha de uma não comprometa tudo (firewall + IDS + antivírus + segmentação + treinamento).",
+        "O <strong>Zero Trust</strong> abandona a ideia de uma rede interna 'confiável' e parte de <em>nunca confiar, sempre verificar</em>. Cada acesso é autenticado, autorizado e reavaliado continuamente, com <strong>menor privilégio</strong> e <strong>microssegmentação</strong> para conter o movimento lateral de um atacante."]}
+    ],
+    terms:[
+      {t:"Ativo", d:"Qualquer coisa de valor a ser protegida (dados, sistemas, pessoas)."},
+      {t:"Superfície de ataque", d:"Conjunto de pontos por onde um sistema pode ser atacado."},
+      {t:"Menor privilégio", d:"Conceder apenas as permissões estritamente necessárias."},
+      {t:"Movimento lateral", d:"Quando o atacante, já dentro, se desloca de um sistema a outro."}
+    ],
+    key:[
+      "A Tríade CIA (Confidencialidade, Integridade, Disponibilidade) é a base de toda decisão de segurança.",
+      "Ameaça explora vulnerabilidade; risco é a probabilidade × o impacto disso.",
+      "Controles classificam-se por natureza (técnico/administrativo/físico) e função (preventivo/detectivo/corretivo/dissuasivo/compensatório).",
+      "AAA = Autenticação + Autorização + Contabilização.",
+      "Zero Trust: nunca confiar, sempre verificar, com menor privilégio e microssegmentação."
+    ],
+    related:[{label:"Praticar na Trilha de Fundamentos", view:"learn"}]
+  },
+
+  {
+    id:"cripto", title:"Criptografia e PKI", icon:"🔐", color:"var(--purple)",
+    intro:"Como protegemos sigilo, integridade e autenticidade — e por que TLS, certificados e hashes funcionam.",
+    sections:[
+      {h:"Para que serve a criptografia", body:[
+        "A criptografia entrega quatro garantias: <strong>confidencialidade</strong> (cifrar para que só o destinatário leia), <strong>integridade</strong> (detectar alteração), <strong>autenticidade</strong> (provar a origem) e <strong>não-repúdio</strong> (impedir a negação da autoria).",
+        "Nenhum algoritmo entrega tudo sozinho: combinamos cifras, hashes e assinaturas digitais."]},
+      {h:"Simétrica vs Assimétrica", body:[
+        "Na criptografia <strong>simétrica</strong>, a mesma chave cifra e decifra (ex.: <strong>AES</strong>). É rápida e ideal para grandes volumes, mas exige um canal seguro para combinar a chave.",
+        "Na <strong>assimétrica</strong>, há um par de chaves: a <strong>pública</strong> cifra (ou verifica assinatura) e a <strong>privada</strong> decifra (ou assina). Resolve a troca de chaves, mas é mais lenta. Exemplos: <strong>RSA</strong> e <strong>ECC</strong>.",
+        "O <strong>ECC</strong> (curvas elípticas) oferece a mesma força do RSA com chaves muito menores — ideal para dispositivos móveis e IoT, onde processamento e bateria são limitados."],
+        table:{head:["", "Simétrica", "Assimétrica"], rows:[
+          ["Chaves", "uma (compartilhada)", "par (pública/privada)"],
+          ["Velocidade", "rápida", "lenta"],
+          ["Uso típico", "cifrar dados em volume", "trocar chaves, assinar"],
+          ["Exemplos", "AES, ChaCha20", "RSA, ECC"]
+        ]},
+        box:"Na prática, o TLS usa o melhor dos dois: assimétrica para trocar com segurança uma chave de sessão, e simétrica (rápida) para cifrar todo o tráfego."},
+      {h:"Hashing e integridade", body:[
+        "Um <strong>hash</strong> (ex.: <strong>SHA-256</strong>) gera um resumo de tamanho fixo a partir de qualquer entrada. É <strong>unidirecional</strong> (não dá para reverter) e qualquer mudança mínima na entrada altera completamente o resultado — por isso serve para verificar <strong>integridade</strong>.",
+        "Uma <strong>colisão</strong> ocorre quando duas entradas diferentes geram o mesmo hash; algoritmos fortes resistem a isso (MD5 e SHA-1 já são considerados fracos e não devem ser usados).",
+        "O <strong>HMAC</strong> combina hash + chave secreta para garantir integridade <em>e</em> autenticidade de uma mensagem."]},
+      {h:"Protegendo senhas: salt e key stretching", body:[
+        "Senhas nunca devem ser guardadas em texto puro. Guarda-se o <strong>hash</strong> da senha, com um <strong>salt</strong> (valor aleatório único por usuário) para impedir <strong>rainbow tables</strong> (tabelas de hashes pré-computados).",
+        "O <strong>key stretching</strong> repete o hash milhares de vezes (bcrypt, PBKDF2, scrypt, Argon2), tornando a quebra por força bruta lenta e cara mesmo para senhas curtas."]},
+      {h:"PKI, certificados e confiança", body:[
+        "A <strong>PKI</strong> (Infraestrutura de Chave Pública) gerencia chaves e certificados. Um <strong>certificado digital</strong> vincula uma chave pública a uma identidade e é assinado por uma <strong>Autoridade Certificadora (CA)</strong> confiável.",
+        "Se você confia na CA, confia nos certificados que ela emite — e, por <strong>confiança transitiva</strong>, em cadeias inteiras. Um <strong>certificado wildcard</strong> (*.dominio.com) cobre vários subdomínios, simplificando a gestão.",
+        "Certificados comprometidos são invalidados via <strong>CRL</strong> (lista de revogação) ou <strong>OCSP</strong> (verificação online em tempo real)."]},
+      {h:"TLS e HTTPS", body:[
+        "O <strong>HTTPS</strong> é HTTP sobre <strong>TLS</strong>. No <strong>handshake TLS</strong>, cliente e servidor negociam versão e cifra, o servidor apresenta seu certificado (validado contra a CA) e ambos estabelecem chaves de sessão para cifrar o tráfego.",
+        "Versões antigas (SSL, TLS 1.0/1.1) têm falhas conhecidas e devem ser desativadas em favor do <strong>TLS 1.2/1.3</strong>."],
+        box:"Sigilo perfeito teórico: o <strong>one-time pad</strong> — chave verdadeiramente aleatória, do tamanho da mensagem e usada uma única vez — é matematicamente indecifrável, mas impraticável em escala."}
+    ],
+    terms:[
+      {t:"Chave de sessão", d:"Chave simétrica temporária usada para cifrar uma conexão."},
+      {t:"CA", d:"Autoridade Certificadora; entidade confiável que assina certificados."},
+      {t:"Salt", d:"Valor aleatório adicionado à senha antes do hash, único por usuário."},
+      {t:"Não-repúdio", d:"Impossibilidade de negar a autoria de uma ação (via assinatura digital)."}
+    ],
+    key:[
+      "Simétrica (AES) é rápida; assimétrica (RSA/ECC) resolve a troca de chaves. O TLS usa as duas.",
+      "ECC = força do RSA com chave menor → ideal para mobile/IoT.",
+      "Hash (SHA-256) é unidirecional e detecta alteração; serve para integridade.",
+      "Senhas: hash + salt + key stretching (bcrypt/PBKDF2/Argon2).",
+      "Certificados ligam chave pública à identidade, assinados por uma CA; a confiança é transitiva."
+    ],
+    related:[{label:"Praticar nas Certificações", view:"certs"}]
+  },
+
+  {
+    id:"redes", title:"Redes e Protocolos", icon:"🌐", color:"var(--blue)",
+    intro:"Como os dados trafegam e onde colocamos os controles de rede.",
+    sections:[
+      {h:"O modelo TCP/IP", body:[
+        "A comunicação é organizada em camadas. O modelo <strong>TCP/IP</strong> tem quatro: <strong>Aplicação</strong> (HTTP, DNS, SSH), <strong>Transporte</strong> (TCP confiável, UDP rápido), <strong>Internet</strong> (IP, roteamento) e <strong>Acesso à Rede</strong> (Ethernet, Wi-Fi).",
+        "Cada camada acrescenta seu cabeçalho. Saber em qual camada um ataque ou controle atua ajuda a posicioná-lo corretamente."]},
+      {h:"IP, portas e IPv6", body:[
+        "Cada host tem um <strong>endereço IP</strong>; serviços escutam em <strong>portas</strong> (80 HTTP, 443 HTTPS, 22 SSH, 53 DNS, 3389 RDP). O <strong>IPv6</strong> resolve o esgotamento do IPv4, dispensa NAT por ter um espaço imenso de endereços e traz o IPSec integrado.",
+        "O <strong>NAT</strong> traduz endereços privados em um público, economizando IPs e ocultando a estrutura interna da rede."]},
+      {h:"DNS", body:[
+        "O <strong>DNS</strong> traduz nomes (exemplo.com) em endereços IP — é a 'lista telefônica' da internet. Por ser essencial e confiado por padrão, é alvo de <strong>DNS spoofing/cache poisoning</strong> (responder com um IP falso) e de <strong>tunneling</strong> (exfiltrar dados disfarçados em consultas DNS)."]},
+      {h:"HTTP, HTTPS e TLS", body:[
+        "O <strong>HTTP</strong> trafega em texto puro — qualquer um no caminho pode ler. O <strong>HTTPS</strong> adiciona <strong>TLS</strong>, garantindo confidencialidade, integridade e autenticação do servidor via certificado. Em redes públicas, é a diferença entre suas credenciais irem legíveis ou cifradas."]},
+      {h:"Firewalls e segmentação", body:[
+        "Um <strong>firewall</strong> filtra tráfego por regras (porta, IP, protocolo); a boa prática é terminar a lista (ACL) com um <strong>deny implícito</strong> — negar tudo que não foi explicitamente liberado. Firewalls de <strong>próxima geração (NGFW)</strong> inspecionam também a camada de aplicação.",
+        "A <strong>segmentação</strong> divide a rede em zonas (VLANs, sub-redes, uma <strong>DMZ</strong> para serviços expostos) para conter o movimento lateral. A <strong>microssegmentação</strong> leva isso ao extremo, isolando cargas de trabalho individuais."],
+        box:"Regra de ouro de firewall: o que não foi explicitamente permitido deve ser negado (deny por padrão)."},
+      {h:"VPNs, proxies e NAC", body:[
+        "Uma <strong>VPN</strong> cria um túnel cifrado (IPsec ou TLS) para acesso remoto seguro em redes não confiáveis. Um <strong>proxy direto</strong> intermedeia a saída dos usuários (filtragem, registro); um <strong>proxy reverso</strong> fica na frente de servidores (balanceamento, terminação TLS, ocultação da origem).",
+        "O <strong>NAC</strong> (Network Access Control) autentica e avalia a postura do dispositivo antes de conceder acesso — impede, por exemplo, que um visitante conecte um notebook a uma tomada e alcance a rede interna. O <strong>balanceamento de carga</strong> distribui requisições entre vários servidores."]}
+    ],
+    terms:[
+      {t:"Porta", d:"Número que identifica um serviço em um host (ex.: 443 = HTTPS)."},
+      {t:"DMZ", d:"Zona de rede isolada para hospedar serviços expostos à internet."},
+      {t:"VLAN", d:"Rede local virtual que segmenta logicamente um switch."},
+      {t:"Deny implícito", d:"Regra final que bloqueia tudo o que não foi explicitamente permitido."}
+    ],
+    key:[
+      "TCP/IP em camadas: Aplicação, Transporte, Internet, Acesso à Rede.",
+      "DNS traduz nomes em IPs e é alvo comum (spoofing, tunneling).",
+      "HTTPS = HTTP + TLS (sigilo, integridade, autenticação do servidor).",
+      "Firewall: deny por padrão; NGFW inspeciona a aplicação. Segmentação contém o movimento lateral.",
+      "VPN cifra o canal; proxy intermedeia; NAC controla a admissão na rede."
+    ],
+    related:[{label:"Praticar na Trilha de Redes", view:"learn"}]
+  },
+
+  {
+    id:"ameacas", title:"Ameaças, Malware e Ataques", icon:"🦠", color:"var(--rose)",
+    intro:"O catálogo do adversário: o que existe, como reconhecer e por que funciona.",
+    sections:[
+      {h:"Tipos de malware", body:[
+        "<strong>Vírus</strong> precisa de um hospedeiro e de ação do usuário para se espalhar; <strong>worm</strong> se propaga sozinho pela rede; <strong>trojan</strong> se disfarça de software legítimo; <strong>ransomware</strong> criptografa dados e exige resgate; <strong>rootkit</strong> se esconde para manter acesso privilegiado; <strong>spyware</strong> coleta informações; <strong>adware</strong> exibe propaganda.",
+        "Variantes evasivas: a <strong>bomba lógica</strong> dispara sob uma condição/data; o <strong>vírus polimórfico</strong> muda o próprio código a cada infecção para escapar de assinaturas; o <strong>armored virus</strong> dificulta a engenharia reversa; o <strong>cryptominer</strong> sequestra recursos para minerar criptomoedas."]},
+      {h:"Engenharia social", body:[
+        "A engenharia social explora o ser humano, não a máquina. <strong>Phishing</strong> é o e-mail fraudulento em massa; <strong>spear phishing</strong> é direcionado; <strong>whaling</strong> mira executivos; <strong>vishing</strong> é por voz; <strong>smishing</strong> por SMS. Há ainda <strong>pretexting</strong> (criar um pretexto convincente), <strong>tailgating</strong> (entrar atrás de alguém autorizado) e <strong>dumpster diving</strong> (vasculhar o lixo).",
+        "Esses ataques funcionam por <strong>gatilhos psicológicos</strong>: autoridade, escassez/urgência, prova social, familiaridade e medo."],
+        box:"\"Só restam 5 vagas, aja agora!\" explora escassez + urgência. Reconhecer o gatilho é a melhor defesa."},
+      {h:"Ataques de rede", body:[
+        "<strong>MITM</strong> (homem no meio) intercepta a comunicação; <strong>DoS/DDoS</strong> sobrecarregam o serviço; <strong>spoofing</strong> falsifica identidade (IP, MAC, e-mail); <strong>rogue AP</strong> e <strong>evil twin</strong> são pontos de acesso Wi-Fi maliciosos; <strong>ARP poisoning</strong> envenena o mapeamento IP↔MAC na rede local para interceptar tráfego."]},
+      {h:"Ataques a aplicações web", body:[
+        "<strong>SQL Injection</strong> insere comandos SQL por entradas não validadas; <strong>XSS</strong> injeta scripts que rodam no navegador da vítima; <strong>CSRF</strong> força ações em nome de um usuário já autenticado; <strong>buffer overflow</strong> escreve além do buffer para executar código. A defesa comum a vários deles é a <strong>validação de entrada</strong>."]},
+      {h:"Ataques a senhas", body:[
+        "<strong>Força bruta</strong> testa todas as combinações; <strong>dicionário</strong> usa listas de senhas comuns; <strong>password spraying</strong> testa poucas senhas em muitas contas (driblando bloqueios); <strong>rainbow table</strong> usa hashes pré-computados; <strong>credential stuffing</strong> reutiliza credenciais vazadas em outros serviços. Bloqueio de conta, MFA e salt + key stretching mitigam esses ataques."]},
+      {h:"Atores de ameaça", body:[
+        "<strong>Script kiddies</strong> usam ferramentas prontas sem entendê-las; <strong>hacktivistas</strong> agem por causa política (ex.: defacement); o <strong>crime organizado</strong> busca lucro; as <strong>APTs</strong> (frequentemente patrocinadas por estados) são sofisticadas e persistentes; o <strong>insider</strong> (interno) tem acesso legítimo e é especialmente perigoso."]}
+    ],
+    terms:[
+      {t:"Worm", d:"Malware que se propaga sozinho pela rede, sem hospedeiro."},
+      {t:"Phishing", d:"Fraude (geralmente por e-mail) para roubar credenciais ou instalar malware."},
+      {t:"APT", d:"Ameaça Persistente Avançada; atacante sofisticado e de longo prazo."},
+      {t:"Validação de entrada", d:"Verificar e sanitizar dados do usuário antes de processá-los."}
+    ],
+    key:[
+      "Worm se espalha sozinho; trojan se disfarça; ransomware extorque; bomba lógica dispara por condição; polimórfico troca de assinatura.",
+      "Engenharia social explora gatilhos: autoridade, escassez, urgência, prova social, familiaridade.",
+      "SQLi/XSS/CSRF/buffer overflow combatem-se com validação de entrada.",
+      "Ataques a senha: força bruta, spraying, rainbow table, credential stuffing — MFA e bloqueio mitigam.",
+      "Atores: script kiddie, hacktivista, crime organizado, APT e insider."
+    ],
+    related:[{label:"Praticar nas Certificações", view:"certs"}]
+  },
+
+  {
+    id:"acesso", title:"Identidade e Controle de Acesso", icon:"🪪", color:"var(--gold)",
+    intro:"Quem é você, o que pode fazer e como provamos isso.",
+    sections:[
+      {h:"Princípios de acesso", body:[
+        "<strong>Menor privilégio</strong>: conceder só o necessário. <strong>Need-to-know</strong>: acesso à informação apenas para quem precisa dela. <strong>Separação de funções</strong>: dividir tarefas críticas entre pessoas para evitar fraude.",
+        "<strong>Rotação de funções</strong> e <strong>férias obrigatórias</strong> ajudam a detectar esquemas: ao outra pessoa assumir a função, irregularidades tendem a aparecer."]},
+      {h:"Modelos de controle de acesso", body:[
+        "<strong>DAC</strong> (Discricionário): o dono do recurso define quem acessa — flexível. <strong>MAC</strong> (Mandatório): o sistema impõe acesso por rótulos/classificações — o <strong>mais restritivo</strong>, comum em ambientes militares. <strong>RBAC</strong> (por papel): acesso conforme o cargo/função. <strong>ABAC</strong> (por atributos): decide com base em atributos do usuário, do recurso e do contexto (hora, local)."],
+        table:{head:["Modelo", "Quem decide", "Característica"], rows:[
+          ["DAC", "o dono do recurso", "flexível"],
+          ["MAC", "o sistema (rótulos)", "mais restritivo"],
+          ["RBAC", "papel/função", "escala bem em empresas"],
+          ["ABAC", "atributos/contexto", "mais granular"]
+        ]}},
+      {h:"Autenticação e MFA", body:[
+        "Os <strong>fatores</strong> de autenticação são: algo que você <strong>sabe</strong> (senha), <strong>tem</strong> (token, app, smartcard) e <strong>é</strong> (biometria). A <strong>autenticação multifator (MFA)</strong> combina fatores de <em>categorias diferentes</em> — senha + código do app é MFA; duas senhas não são.",
+        "O <strong>SSO</strong> permite um login único para vários sistemas; a <strong>federação</strong> (SAML, OAuth 2.0, OIDC) estende a identidade entre organizações e aplicações."]},
+      {h:"Biometria: FAR, FRR e CER", body:[
+        "Sistemas biométricos têm dois erros: a <strong>taxa de falsa aceitação (FAR)</strong> — aceitar quem não devia — e a <strong>taxa de falsa rejeição (FRR)</strong> — rejeitar quem devia. O ponto em que as duas se igualam é a <strong>taxa de erro de cruzamento (CER)</strong>; quanto <em>menor</em> o CER, melhor o sistema — é a métrica usada para comparar soluções."]},
+      {h:"Gestão de identidade e responsabilização", body:[
+        "O ciclo de vida da identidade inclui <strong>provisionamento</strong> (criar acesso ao contratar) e <strong>deprovisionamento</strong> (revogar ao desligar) — contas órfãs são um risco clássico.",
+        "<strong>Contas individuais</strong> (em vez de compartilhadas) garantem <strong>responsabilização</strong>: saber exatamente quem fez o quê, base para auditoria e não-repúdio."]}
+    ],
+    terms:[
+      {t:"Menor privilégio", d:"Conceder apenas as permissões estritamente necessárias."},
+      {t:"MFA", d:"Autenticação com dois ou mais fatores de categorias diferentes."},
+      {t:"CER", d:"Ponto onde FAR e FRR se igualam; quanto menor, melhor o sistema biométrico."},
+      {t:"SSO", d:"Login único que dá acesso a vários sistemas."}
+    ],
+    key:[
+      "Menor privilégio, need-to-know e separação de funções reduzem risco e fraude.",
+      "MAC é o modelo mais restritivo (rótulos impostos pelo sistema).",
+      "MFA combina fatores de categorias diferentes (saber/ter/ser).",
+      "Biometria: o CER (cruzamento de FAR e FRR) compara sistemas — menor é melhor.",
+      "Contas individuais garantem responsabilização e auditoria."
+    ],
+    related:[{label:"Praticar nas Certificações", view:"certs"}]
+  },
+
+  {
+    id:"soc-ops", title:"Operações de SOC e Blue Team", icon:"📡", color:"var(--green)",
+    intro:"O dia a dia de quem defende: detectar, triar, investigar e responder.",
+    sections:[
+      {h:"O que é um SOC", body:[
+        "O <strong>SOC</strong> (Centro de Operações de Segurança) é a equipe e a estrutura que monitoram, detectam e respondem a incidentes — idealmente 24/7. Costuma ser organizado em <strong>tiers</strong>: o <strong>Tier 1</strong> faz a triagem inicial dos alertas; o <strong>Tier 2</strong> investiga a fundo; o <strong>Tier 3</strong> faz threat hunting e trata casos complexos."]},
+      {h:"SIEM", body:[
+        "O <strong>SIEM</strong> (Security Information and Event Management) agrega logs de toda a infraestrutura e os <strong>correlaciona</strong> para gerar alertas (ex.: muitas falhas de login seguidas de um sucesso). É o cérebro do SOC.",
+        "Dois desafios constantes: a <strong>fadiga de alertas</strong> (excesso de alertas, muitos falsos positivos, faz o analista perder os relevantes) e o <strong>tuning</strong> — ajustar as regras para reduzir o ruído sem deixar passar ameaças reais."]},
+      {h:"EDR e XDR", body:[
+        "O <strong>EDR</strong> (Endpoint Detection and Response) monitora continuamente os endpoints — registra processos, conexões e alterações —, detecta comportamento malicioso, permite <strong>isolar (conter)</strong> a máquina remotamente e investigar. Vai muito além do antivírus por assinatura.",
+        "O <strong>XDR</strong> estende isso, correlacionando telemetria de várias camadas (endpoint, rede, e-mail, nuvem) numa visão única."]},
+      {h:"Triagem e priorização de alertas", body:[
+        "A <strong>triagem</strong> classifica cada alerta (falso positivo ou incidente real), define a <strong>prioridade</strong> e decide a ação. No <strong>ITIL</strong>, <strong>prioridade = impacto × urgência</strong>. Confirmado um incidente grave, o Tier 1 <strong>escala</strong> para o Tier 2 já com o contexto coletado.",
+        "Saber descartar um falso positivo é tão importante quanto reconhecer a ameaça real — é justamente isso que combate a fadiga de alertas."]},
+      {h:"Threat hunting", body:[
+        "<strong>Threat hunting</strong> é a busca <strong>proativa</strong> por ameaças que escaparam das defesas automáticas. Em vez de esperar o alerta, o caçador formula uma <strong>hipótese</strong> (ex.: 'um atacante usaria tarefas agendadas para persistência') e a investiga na telemetria.",
+        "Caçar por <strong>comportamento (IOA)</strong> e TTPs do <strong>MITRE ATT&CK</strong> é mais eficaz do que só procurar <strong>IOCs</strong> estáticos (IPs, hashes), que o atacante troca com facilidade. Cada achado vira uma nova regra de detecção."]}
+    ],
+    terms:[
+      {t:"SIEM", d:"Plataforma que agrega e correlaciona logs para detecção e alerta."},
+      {t:"EDR", d:"Detecção e resposta no endpoint, com telemetria e contenção remota."},
+      {t:"Fadiga de alertas", d:"Excesso de alertas que faz o analista perder os relevantes."},
+      {t:"Escalar", d:"Encaminhar um incidente confirmado a um nível mais especializado."}
+    ],
+    key:[
+      "SOC em tiers: Tier 1 tria, Tier 2 investiga, Tier 3 caça e trata casos complexos.",
+      "SIEM correlaciona logs; o tuning combate a fadiga de alertas.",
+      "EDR dá visibilidade e contenção no endpoint; XDR amplia para várias camadas.",
+      "Triagem: prioridade = impacto × urgência; escalar incidentes reais ao Tier 2.",
+      "Threat hunting é proativo, guiado por hipótese e por comportamento (IOA/ATT&CK)."
+    ],
+    related:[{label:"Abrir o Simulador SOC", view:"socsim"}, {label:"Praticar na Trilha de SOC", view:"learn"}]
+  },
+
+  {
+    id:"ri-forense", title:"Resposta a Incidentes e Forense", icon:"🚨", color:"var(--cyan)",
+    intro:"Quando a prevenção falha: conter, investigar e aprender — preservando as evidências.",
+    sections:[
+      {h:"O ciclo de resposta a incidentes", body:[
+        "A resposta a incidentes (IR) segue fases bem definidas (modelos NIST/SANS): <strong>Preparação</strong> (ter plano, ferramentas e equipe), <strong>Identificação</strong> (detectar e confirmar o incidente), <strong>Contenção</strong> (limitar o dano), <strong>Erradicação</strong> (remover a causa), <strong>Recuperação</strong> (restaurar a operação com segurança) e <strong>Lições aprendidas</strong> (pós-incidente, para melhorar).",
+        "A <strong>preparação</strong> é a fase que mais determina o sucesso: sem plano, playbooks e backups testados, todas as outras fases sofrem."]},
+      {h:"Contenção: rápida e cuidadosa", body:[
+        "Conter é estancar o sangramento — por exemplo, <strong>isolar</strong> a máquina da rede para impedir propagação ou exfiltração. Distingue-se a contenção de <strong>curto prazo</strong> (imediata) da de <strong>longo prazo</strong> (medidas temporárias até a erradicação).",
+        "Há uma tensão importante: agir rápido para conter, mas <strong>sem destruir evidências</strong>. Desligar a máquina, por exemplo, apaga a memória volátil — muitas vezes preferimos isolá-la ligada."],
+        box:"Contenha primeiro o que está em andamento (ransomware criptografando, beacon de C2 ativo); a investigação detalhada vem em seguida."},
+      {h:"Forense digital e ordem de volatilidade", body:[
+        "A forense coleta e preserva evidências de forma confiável e admissível. A <strong>ordem de volatilidade</strong> dita coletar primeiro o que se perde mais rápido: <strong>registradores/cache → memória RAM → estado da rede e processos → disco → backups/arquivos</strong>.",
+        "Coleta-se uma <strong>imagem bit a bit</strong> do disco (cópia exata) e calcula-se o <strong>hash</strong> da imagem antes e depois — se os hashes batem, prova-se que a evidência não foi alterada."]},
+      {h:"Cadeia de custódia", body:[
+        "A <strong>cadeia de custódia</strong> documenta quem coletou, manuseou, transferiu e armazenou cada evidência, e quando. Qualquer lacuna pode invalidar a evidência num processo.",
+        "Trabalha-se sempre sobre <strong>cópias</strong> (nunca o original), em ambiente controlado, registrando cada passo."]}
+    ],
+    terms:[
+      {t:"Contenção", d:"Ação para limitar o alcance de um incidente (ex.: isolar um host)."},
+      {t:"Imagem forense", d:"Cópia bit a bit de uma mídia, validada por hash."},
+      {t:"Ordem de volatilidade", d:"Sequência de coleta, do dado mais efêmero ao mais persistente."},
+      {t:"Cadeia de custódia", d:"Registro íntegro de quem manuseou cada evidência e quando."}
+    ],
+    key:[
+      "Ciclo de IR: Preparação → Identificação → Contenção → Erradicação → Recuperação → Lições aprendidas.",
+      "A preparação é o que mais define o sucesso da resposta.",
+      "Conter rápido, mas sem destruir evidência (a RAM é volátil).",
+      "Ordem de volatilidade: coletar a RAM antes do disco.",
+      "Cadeia de custódia íntegra mantém a evidência confiável e admissível."
+    ],
+    related:[{label:"Abrir o Simulador SOC", view:"socsim"}]
+  },
+
+  {
+    id:"threat-intel", title:"Threat Intelligence", icon:"🎯", color:"var(--purple)",
+    intro:"Conhecer o adversário: transformar dados sobre ameaças em decisões de defesa.",
+    sections:[
+      {h:"O que é CTI e seus tipos", body:[
+        "<strong>Cyber Threat Intelligence (CTI)</strong> é informação analisada sobre ameaças que apoia decisões. Divide-se em <strong>estratégica</strong> (tendências de alto nível, para a liderança), <strong>tática</strong> (TTPs dos atacantes, para os defensores), <strong>operacional</strong> (sobre campanhas e ataques específicos) e <strong>técnica</strong> (indicadores como IPs e hashes)."]},
+      {h:"IOCs vs IOAs", body:[
+        "<strong>IOCs</strong> (Indicadores de Comprometimento) são artefatos que evidenciam um ataque já ocorrido: hashes de arquivos, IPs, domínios. São fáceis de bloquear, mas o atacante os troca com facilidade.",
+        "<strong>IOAs</strong> (Indicadores de Ataque) focam no <strong>comportamento</strong> e na intenção (ex.: um documento do Office abrindo um shell). São mais resilientes, porque mudar de comportamento é caro para o atacante."]},
+      {h:"MITRE ATT&CK e a Pirâmide da Dor", body:[
+        "O <strong>MITRE ATT&CK</strong> é uma base de conhecimento de <strong>táticas</strong> (o objetivo: persistência, exfiltração…) e <strong>técnicas</strong> (como o atacante alcança cada objetivo). Mapear as detecções ao ATT&CK revela as lacunas de cobertura.",
+        "A <strong>Pirâmide da Dor</strong> ordena os indicadores pelo quanto 'dói' ao atacante quando você os bloqueia: hashes (triviais de trocar) na base; TTPs (difíceis de mudar) no topo. Detectar TTPs causa o maior impacto."],
+        box:"Bloquear um hash incomoda o atacante por minutos; detectar a técnica (TTP) o obriga a repensar a operação inteira."},
+      {h:"Ciclo de inteligência e análise de malware", body:[
+        "A inteligência é produzida num ciclo: <strong>direção</strong> (definir o que se quer saber), <strong>coleta</strong>, <strong>processamento</strong>, <strong>análise</strong>, <strong>disseminação</strong> e <strong>feedback</strong>.",
+        "Para entender uma amostra, a <strong>análise estática</strong> examina o arquivo sem executá-lo (strings, hashes, estrutura) e a <strong>análise dinâmica</strong> o executa em uma <strong>sandbox</strong> isolada para observar o comportamento real (conexões, alterações no sistema)."]}
+    ],
+    terms:[
+      {t:"IOC", d:"Indicador de comprometimento (hash, IP, domínio) de um ataque ocorrido."},
+      {t:"IOA", d:"Indicador de ataque, baseado em comportamento e intenção."},
+      {t:"TTP", d:"Táticas, Técnicas e Procedimentos de um adversário."},
+      {t:"Sandbox", d:"Ambiente isolado para executar e observar código suspeito com segurança."}
+    ],
+    key:[
+      "CTI: estratégica, tática, operacional e técnica.",
+      "IOC é artefato (fácil de trocar); IOA é comportamento (mais resiliente).",
+      "MITRE ATT&CK cataloga táticas e técnicas; mapear detecções revela lacunas.",
+      "Pirâmide da Dor: detectar TTPs causa o maior impacto ao atacante.",
+      "Análise de malware: estática (sem executar) vs dinâmica (em sandbox)."
+    ],
+    related:[{label:"Praticar na Trilha de Threat Intel", view:"learn"}]
+  },
+
+  {
+    id:"cap-linux", title:"Linux Essencial para Segurança", icon:"🐧", color:"var(--green)",
+    intro:"O sistema dos servidores e das ferramentas de segurança — o básico que todo analista precisa.",
+    sections:[
+      {h:"Tudo é arquivo e o sistema de arquivos", body:[
+        "No Linux, quase tudo é tratado como <strong>arquivo</strong> (inclusive dispositivos). A hierarquia segue o <strong>FHS</strong>: <code>/etc</code> guarda configurações, <code>/var/log</code> os logs, <code>/home</code> os diretórios dos usuários, <code>/tmp</code> os temporários, <code>/bin</code> e <code>/usr/bin</code> os executáveis."]},
+      {h:"Permissões", body:[
+        "Cada arquivo tem permissões para <strong>dono</strong>, <strong>grupo</strong> e <strong>outros</strong>, nos modos <strong>r</strong> (ler), <strong>w</strong> (escrever) e <strong>x</strong> (executar). Em <code>chmod</code> numérico, r=4, w=2, x=1; assim <code>chmod 750</code> dá rwx ao dono, r-x ao grupo e nada para outros.",
+        "Bits especiais como o <strong>SUID</strong> fazem um programa rodar com a permissão do dono do arquivo — poderoso e, se mal usado, um vetor de escalonamento de privilégio."],
+        code:"chmod 640 segredo.txt    # dono: ler/escrever | grupo: ler | outros: nada\nls -l segredo.txt        # -rw-r-----"},
+      {h:"Usuários e privilégios", body:[
+        "O superusuário é o <strong>root</strong> (uid 0). O <code>sudo</code> permite executar comandos como root de forma controlada e auditável, em vez de logar diretamente como root. As contas ficam em <code>/etc/passwd</code> e os hashes de senha em <code>/etc/shadow</code> (legível apenas pelo root)."]},
+      {h:"Processos e linha de comando", body:[
+        "Processos são gerenciados com <code>ps</code> (listar), <code>top</code> (em tempo real) e <code>kill</code> (encerrar). Para investigação, a CLI é a ferramenta principal: <code>ls</code> (listar), <code>cat</code>/<code>less</code>/<code>tail</code> (ver arquivos), <code>grep</code> (filtrar por padrão) e <code>find</code> (localizar arquivos)."],
+        code:"grep \"Failed password\" /var/log/auth.log | tail -20\nps aux | grep ssh"},
+      {h:"Logs", body:[
+        "Os logs vivem em <code>/var/log</code>: <code>auth.log</code> (autenticação, SSH, sudo), <code>syslog</code> (geral do sistema), além de logs por serviço. Em sistemas com systemd, usa-se o <code>journalctl</code>. Saber onde olhar e filtrar com <code>grep</code> é o coração da investigação em Linux."]}
+    ],
+    terms:[
+      {t:"root", d:"Superusuário do Linux (uid 0), com controle total."},
+      {t:"sudo", d:"Executa um comando com privilégios elevados, de forma auditável."},
+      {t:"SUID", d:"Bit que faz um programa rodar com a permissão do dono do arquivo."},
+      {t:"/var/log", d:"Diretório onde ficam os registros (logs) do sistema."}
+    ],
+    key:[
+      "No Linux quase tudo é arquivo; o FHS organiza /etc, /var/log, /home, /tmp.",
+      "Permissões rwx para dono/grupo/outros; chmod numérico (r=4, w=2, x=1).",
+      "root é o superusuário; sudo eleva privilégios de forma auditável; senhas em /etc/shadow.",
+      "ps/top/kill gerenciam processos; grep/find/cat investigam.",
+      "Logs em /var/log (auth.log, syslog) são a base da investigação."
+    ],
+    related:[{label:"Abrir o Simulador SOC", view:"socsim"}, {label:"Praticar na Trilha de Linux", view:"learn"}]
+  },
+
+  {
+    id:"cap-cloud", title:"Cloud Security", icon:"☁️", color:"var(--blue)",
+    intro:"Segurança quando a infraestrutura é de outro: modelos, responsabilidades e os erros mais comuns.",
+    sections:[
+      {h:"Modelos de serviço e de implantação", body:[
+        "Por <strong>serviço</strong>: <strong>IaaS</strong> (você gerencia o SO e as aplicações sobre a infra do provedor), <strong>PaaS</strong> (o provedor cuida da plataforma; você cuida do código e dos dados) e <strong>SaaS</strong> (você só usa o software). Quanto mais 'as a service', menos você gerencia — e menos controla.",
+        "Por <strong>implantação</strong>: nuvem <strong>pública</strong>, <strong>privada</strong>, <strong>híbrida</strong> (combina as duas) e <strong>comunitária</strong> (compartilhada por organizações com necessidades comuns)."]},
+      {h:"Responsabilidade compartilhada", body:[
+        "O <strong>modelo de responsabilidade compartilhada</strong> divide as obrigações: o provedor protege a <em>segurança da nuvem</em> (infraestrutura física, hipervisor) e o cliente protege a <em>segurança na nuvem</em> (dados, identidades, configurações). A fronteira se desloca conforme IaaS/PaaS/SaaS.",
+        "A maioria dos incidentes em nuvem nasce do lado do <strong>cliente</strong> — quase sempre por configuração incorreta."],
+        box:"Regra prática: o provedor cuida da nuvem; você cuida do que coloca nela (dados, acessos e configurações)."},
+      {h:"IAM e rede na nuvem", body:[
+        "O <strong>IAM</strong> é o novo perímetro: políticas de <strong>menor privilégio</strong>, papéis (roles) em vez de chaves de longa duração, <strong>MFA</strong> nas contas e rotação de credenciais. Uma chave de acesso vazada num repositório público é um vetor de invasão comuníssimo.",
+        "Na rede, os recursos vivem em redes virtuais (VPC) protegidas por <strong>security groups</strong>/firewalls; o erro clássico é expor um banco de dados ou um painel administrativo diretamente à internet."]},
+      {h:"Configuração incorreta e monitoramento", body:[
+        "A <strong>configuração incorreta (misconfiguration)</strong> é a causa nº 1 de vazamentos em nuvem: buckets de armazenamento públicos, portas abertas, permissões amplas demais. Ferramentas de <strong>CSPM</strong> detectam esses desvios automaticamente.",
+        "Para visibilidade, habilita-se o <strong>log de auditoria</strong> da nuvem (quem fez o quê na conta) e o monitoramento contínuo — sem logs, um incidente passa despercebido."]}
+    ],
+    terms:[
+      {t:"IaaS/PaaS/SaaS", d:"Modelos de serviço da nuvem, do mais ao menos gerenciado por você."},
+      {t:"Responsabilidade compartilhada", d:"Divisão dos deveres de segurança entre provedor e cliente."},
+      {t:"Misconfiguration", d:"Configuração incorreta; causa principal de incidentes em nuvem."},
+      {t:"CSPM", d:"Ferramenta que detecta configurações inseguras na nuvem."}
+    ],
+    key:[
+      "IaaS/PaaS/SaaS: quanto mais gerenciado, menos você controla.",
+      "Responsabilidade compartilhada: o provedor protege a nuvem; você protege o que põe nela.",
+      "IAM é o perímetro: menor privilégio, MFA, roles, sem chaves vazadas.",
+      "Misconfiguration (buckets públicos, portas abertas) é a causa nº 1 de incidentes.",
+      "Sem logs de auditoria e monitoramento, incidentes passam despercebidos."
+    ],
+    related:[{label:"Praticar na Trilha de Cloud", view:"learn"}]
+  },
+
+  {
+    id:"risco", title:"Gestão de Risco e Conformidade", icon:"⚖️", color:"var(--gold)",
+    intro:"Decidir onde investir em segurança com base em risco — e atender a leis e normas.",
+    sections:[
+      {h:"Tratamento de risco", body:[
+        "Após avaliar um risco, há quatro respostas: <strong>mitigar</strong> (reduzir com controles), <strong>transferir</strong> (ex.: seguro, terceirização), <strong>aceitar</strong> (assumir conscientemente, quando o custo de tratar supera o risco) ou <strong>evitar</strong> (não realizar a atividade arriscada).",
+        "O <strong>apetite a risco</strong> é quanto risco a organização aceita correr; o <strong>risco residual</strong> é o que sobra após a aplicação dos controles."]},
+      {h:"Quantificando o risco", body:[
+        "A análise quantitativa usa fórmulas. O <strong>SLE</strong> (perda por evento) = valor do ativo × <strong>fator de exposição (EF)</strong>. O <strong>ARO</strong> é a frequência anual esperada do evento. O <strong>ALE</strong> (perda anual esperada) = <strong>SLE × ARO</strong>.",
+        "Esse número orienta o investimento: não faz sentido gastar R$ 100 mil por ano para mitigar um risco cujo ALE é de R$ 10 mil."],
+        table:{head:["Sigla", "Significado", "Cálculo"], rows:[
+          ["SLE", "Perda por evento", "valor do ativo × EF"],
+          ["ARO", "Frequência anual", "nº de eventos esperados/ano"],
+          ["ALE", "Perda anual esperada", "SLE × ARO"]
+        ]}},
+      {h:"Continuidade e recuperação", body:[
+        "O <strong>BCP</strong> (plano de continuidade de negócios) mantém a operação durante uma crise; o <strong>DR</strong> (recuperação de desastres) restaura a TI após o evento. Duas métricas-chave: o <strong>RTO</strong> (tempo máximo aceitável para voltar) e o <strong>RPO</strong> (perda máxima de dados aceitável, que define a frequência de backup).",
+        "Os sites alternativos variam: <strong>hot site</strong> (pronto, caro), <strong>warm site</strong> (parcial) e <strong>cold site</strong> (só a estrutura, barato e lento)."],
+        box:"RPO de 1h ⇒ você precisa de backups a cada 1h. RTO de 4h ⇒ tudo precisa voltar em até 4h."},
+      {h:"Conformidade e políticas", body:[
+        "Conformidade é atender a leis e normas. No Brasil, a <strong>LGPD</strong> rege o tratamento de dados pessoais (consentimento, direitos do titular, notificação de incidentes). Frameworks como a <strong>ISO 27001</strong> e o <strong>NIST CSF</strong> estruturam o programa de segurança.",
+        "Políticas internas orientam o comportamento: <strong>uso aceitável (AUP)</strong>, mesa limpa, classificação de dados e resposta a incidentes. Política sem treinamento e fiscalização não funciona."]}
+    ],
+    terms:[
+      {t:"ALE", d:"Perda anual esperada = SLE × ARO."},
+      {t:"RTO", d:"Tempo máximo tolerável para restaurar um serviço."},
+      {t:"RPO", d:"Perda máxima de dados aceitável; define a frequência de backup."},
+      {t:"LGPD", d:"Lei Geral de Proteção de Dados (Brasil)."},
+      {t:"Risco residual", d:"Risco que permanece após a aplicação dos controles."}
+    ],
+    key:[
+      "Tratamento de risco: mitigar, transferir, aceitar ou evitar.",
+      "ALE = SLE × ARO; orienta quanto vale a pena investir.",
+      "RTO = tempo para voltar; RPO = dados que se pode perder (define o backup).",
+      "Sites: hot (pronto/caro), warm (parcial), cold (barato/lento).",
+      "LGPD rege dados pessoais; ISO 27001 e NIST CSF estruturam o programa."
+    ],
+    related:[{label:"Praticar nas Certificações", view:"certs"}]
+  }
+];
+
+let LIBSEARCH="";
+let LIBCUR=null;
+
+function escAttrL(s){return (s+"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+function libTable(t){
+  return `<div class="art-table-wrap"><table class="art-table"><thead><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function viewLibrary(v){
+  setHeading("Biblioteca de Conhecimento","Teoria completa sobre os temas dos quizzes — explicada do zero ao avançado.");
+  const q=(LIBSEARCH||'').trim().toLowerCase();
+  const match=ch=>!q || (ch.title+' '+ch.intro+' '+ch.sections.map(s=>s.h+' '+s.body.join(' ')+' '+(s.box||'')).join(' ')+' '+(ch.terms||[]).map(t=>t.t+' '+t.d).join(' ')).toLowerCase().includes(q);
+  const list=LIBRARY.filter(match);
+  const readCount=STATE.read?STATE.read.size:0;
+  v.innerHTML=`
+    <div class="glass lib-search">
+      <span style="color:var(--text-faint)">🔎</span>
+      <input id="libSearch" autocomplete="off" placeholder="Buscar tema (criptografia, phishing, MITRE, MFA...)" value="${escAttrL(LIBSEARCH)}">
+      <span class="lib-count">${list.length}/${LIBRARY.length}</span>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-faint);margin:-4px 2px 14px">📖 ${readCount}/${LIBRARY.length} capítulos lidos</div>
+    <div class="grid cols-2" id="libGrid"></div>`;
+  const grid=$('#libGrid');
+  if(!list.length){
+    grid.innerHTML=`<div class="glass" style="padding:24px;text-align:center;color:var(--text-dim)">Nenhum capítulo encontrado para essa busca.</div>`;
+  } else list.forEach(ch=>{
+    const read=STATE.read&&STATE.read.has(ch.id);
+    const card=el('div','glass lib-card lift');
+    card.innerHTML=`
+      <div class="lib-ic" style="background:color-mix(in srgb,${ch.color} 16%,transparent);color:${ch.color}">${ch.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lib-title">${ch.title}</span>${read?'<span class="lib-read">✓ lido</span>':''}</div>
+        <p class="lib-intro">${ch.intro}</p>
+        <div class="lib-meta">${ch.sections.length} seções · ${(ch.terms||[]).length} termos no glossário</div>
+      </div>`;
+    card.onclick=()=>openArticle(ch.id);
+    grid.appendChild(card);
+  });
+  const inp=$('#libSearch');
+  if(inp) inp.addEventListener('input',()=>{
+    LIBSEARCH=inp.value; const pos=inp.selectionStart;
+    renderView();
+    const ni=$('#libSearch'); if(ni){ ni.focus(); try{ni.setSelectionRange(pos,pos);}catch(e){} }
+  });
+}
+
+function openArticle(id){
+  LIBCUR=id;
+  if(STATE.read && !STATE.read.has(id)){ STATE.read.add(id); evalAchievements(); saveState(); }
+  STATE.ui.view="article"; renderNav(); renderView();
+  if(window.scrollTo) window.scrollTo({top:0,behavior:'instant'});
+}
+
+function viewArticle(v){
+  const ch=LIBRARY.find(c=>c.id===LIBCUR);
+  if(!ch){ go('library'); return; }
+  setHeading(ch.title,"Biblioteca de Conhecimento");
+  const secHtml=ch.sections.map(s=>`
+    <div class="art-sec">
+      <h3>${s.h}</h3>
+      ${s.body.map(p=>`<p>${p}</p>`).join('')}
+      ${s.list?`<ul class="art-list">${s.list.map(li=>`<li>${li}</li>`).join('')}</ul>`:''}
+      ${s.table?libTable(s.table):''}
+      ${s.code?`<div class="art-code">${escT(s.code)}</div>`:''}
+      ${s.box?`<div class="art-box">${s.box}</div>`:''}
+    </div>`).join('');
+  const terms=(ch.terms||[]).length?`<div class="art-block"><div class="art-block-h">📚 Glossário</div>${ch.terms.map(t=>`<div class="gloss"><b>${t.t}</b> — ${t.d}</div>`).join('')}</div>`:'';
+  const key=(ch.key||[]).length?`<div class="art-block keypoints"><div class="art-block-h">⭐ Pontos-chave</div><ul>${ch.key.map(k=>`<li>${k}</li>`).join('')}</ul></div>`:'';
+  const rel=(ch.related||[]).length?`<div class="art-related">${ch.related.map((r,i)=>`<button class="btn ${i?'ghost':'purple'}" data-go="${r.view}">${r.label} →</button>`).join('')}</div>`:'';
+  v.innerHTML=`<div class="article">
+    <button class="btn ghost" id="artBack" style="margin-bottom:16px">← Biblioteca</button>
+    <div class="art-hero">
+      <span class="lib-ic" style="background:color-mix(in srgb,${ch.color} 16%,transparent);color:${ch.color}">${ch.icon}</span>
+      <div style="flex:1;min-width:0"><h2 style="font-family:var(--font-body);font-weight:800;font-size:25px;letter-spacing:-.02em;line-height:1.2">${ch.title}</h2><p class="article-lead">${ch.intro}</p></div>
+    </div>
+    ${secHtml}${terms}${key}${rel}
+    <button class="btn ghost" id="artBack2" style="margin-top:18px">← Voltar à Biblioteca</button>
+  </div>`;
+  $('#artBack').onclick=()=>go('library');
+  $('#artBack2').onclick=()=>go('library');
+  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.getAttribute('data-go')));
+}
 
 const bootLines=[
   ['> inicializando núcleo CyberAscend...','ok'],
